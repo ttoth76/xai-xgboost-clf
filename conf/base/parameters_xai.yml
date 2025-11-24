@@ -1,0 +1,55 @@
+xai:
+  # MLflow model specification
+  run_id: ${globals:target_run_id}
+  run_name: ${globals:run_name}
+  
+  # Optional flavor hint to accelerate loading (xgboost, lightgbm, sklearn, keras, pytorch)
+  #flavor_hint: ""
+
+  # GPU usage toggle (True/False). 
+  # DeepExplainer/GradientExplainer will attempt to use GPU if available. Tree based models switches to shap.GPUTreeExplainer when gpu_enabled=True. (Not yet implemented for GPUTreeExplainer)
+  gpu: True
+
+  # What plots to create. Options: summary, bar, waterfall
+  plot_types:
+    - summary
+    - bar
+    - waterfall
+    - force
+    - decision    
+
+  # Save directory for SHAP outputs (relative to project root)
+  save_dir: "data/06_shap_results"
+
+  # How many background samples to use for Deep/Kernel/Gradient explainers (not recommended to go below 200 otherwise results may be unstable, code defaults to 200 if set lower)
+  background_size: 5000
+
+  # When dataset is large, sample this many rows for SHAP computation (approximate)
+  sampling_size: 1000
+
+  # Batch size used when computing SHAP in batches to limit OOM errors
+  batch_size: 10000
+
+  # Maximum number of features to show in plots
+  max_display: 20
+
+  # When to use exact SHAP (full dataset) vs sampling:
+  # if n_rows <= use_exact_threshold -> try to compute on whole dataset
+  use_exact_threshold: 1000
+
+  # for n_rows > approx_threshold, use sampling/approx methods
+  approx_threshold: 50000
+
+  # If using waterfall plots, how many samples to create waterfall plots for:
+  waterfall_n_samples: 5
+
+  # random seed for sampling reproducibility
+  sample_seed: 42
+
+  # whether to log artifacts to MLflow
+  mlflow_log_artifacts: true
+
+  # explainer type to use
+  explainer_type: "Tree"  # options: auto, Kernel, Deep, Gradient, Tree, Linear (auto selects based on model type or uses Explainer)
+
+xai_trigger: true

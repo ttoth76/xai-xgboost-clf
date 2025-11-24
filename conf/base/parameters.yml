@@ -1,0 +1,37 @@
+# conf/base/parameters.yml
+data:
+  years: [1, 2, 3, 4, 5]
+  test_size: 0.20
+
+outlier_plot_path: data/08_reporting/outliers
+
+correlation_analysis_path: data/08_reporting/correlation_analysis.png
+
+test_size: 0.20
+
+hyper_parameters:
+  lambda: [1.00000000e-06, 2.15443469e-05, 4.64158883e-04, 1.00000000e-02, 2.15443469e-01, 4.64158883e+00, 1.00000000e+02, 2.15443469e+03, 4.64158883e+04, 1.00000000e+06]
+  max_depth: [3,4,5,6,7,8,9,10]
+  learning_rate: [0.01, 0.05, 0.1]
+  subsample: [0.8,0.9]
+  colsample_bytree: [0.6,0.7,0.8]
+  gamma: [0,1,2]
+  min_child_weight: [1,2,3]
+
+
+model:
+  n_splits: 10
+  shuffle: True
+  objective: 'binary:logistic'
+  tree_method: 'hist'
+  eval_metric: 'auc'
+  factor: 3
+  scoring: 'roc_auc'
+  min_resources: 2000
+  max_resources: 'auto'
+  verbose: 1
+  n_jobs: -1
+  n_estimators: 1000
+  early_stopping_rounds: 10
+  gpu_training: True  # set False to disable GPU
+

@@ -1,0 +1,142 @@
+# Here you can define all your datasets by using simple YAML syntax.
+#
+# Documentation for this file format can be found in "The Data Catalog"
+# Link: https://docs.kedro.org/en/stable/data/data_catalog.html
+
+#--- Raw and intermediate data ---
+raw_arff:
+  type: data_access.arff_dataset.ARFFDataset
+  folderpath: "data/01_raw"
+
+combined_raw_df:
+  type: pandas.ParquetDataset
+  filepath: data/02_intermediate/combined_raw.parquet
+
+outlier_plot:
+  type: matplotlib.MatplotlibDataset
+  filepath: data/08_reporting/outliers.png
+
+
+encoded_df:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/encoded_df.parquet
+  save_args:
+    index: False
+
+X_df:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/X.parquet
+  save_args:
+    index: False
+
+y_df:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/y.parquet
+  save_args:
+    index: False
+
+X_train:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/X_train.parquet
+  save_args:
+    index: False
+
+X_test:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/X_test.parquet
+  save_args:
+    index: False
+
+y_train:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/y_train.parquet
+  save_args:
+    index: False
+
+y_test:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/y_test.parquet
+  save_args:
+    index: False
+
+scale_pos_weight:
+  type: yaml.YAMLDataset
+  filepath: data/05_model_input/scale_pos_weight.yml
+
+#--- XGBoost model artifacts ---
+final_xgb_model:
+  type: pickle.PickleDataset
+  filepath: data/07_models/trained_model.pkl
+
+trained_model:
+  type: kedro_mlflow.io.models.MlflowModelTrackingDataset
+  flavor: mlflow.xgboost
+  artifact_path: xgboost_model
+  run_id: ${globals:target_run_id}  
+  save_args:
+    registered_model_name: "xgboost-clf-model"    
+
+xgb_model_obj:
+  type: pickle.PickleDataset
+  filepath: data/07_models/final_xgb_model_obj.pkl
+
+xgb_test_predictions:
+  type: pandas.CSVDataset
+  filepath: data/08_reporting/xgb_test_predictions.csv
+  save_args:
+    index: False
+
+#--- Feature importance ---
+# Feature importance JSON (table)
+xgb_feature_importance_json:
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  dataset:
+    type: json.JSONDataset
+    filepath: data/08_reporting/xgb_feature_importance.json
+
+# Feature importance PNG (plot)
+xgb_feature_importance_png:
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  dataset:
+    type: matplotlib.MatplotlibDataset
+    filepath: data/08_reporting/xgb_feature_importance.png
+
+#--- Metrics ---  
+train_auc:
+  type: kedro_mlflow.io.metrics.MlflowMetricDataset
+
+test_auc:
+  type: kedro_mlflow.io.metrics.MlflowMetricDataset
+
+optimal_threshold:
+  type: kedro_mlflow.io.metrics.MlflowMetricDataset
+
+
+predictions:
+  type: pandas.CSVDataset
+  filepath: data/06_models/predictions.csv
+  
+#--- SHAP results ---
+shap_results_dir:
+  type: MemoryDataset
+  data: "data/06_shap_results"
+
+shap_results:
+  type: kedro_datasets.pickle.PickleDataset
+  filepath: data/06_shap_results/shap_results.pkl 
+
+shap_values_class_paths:
+  type: json.JSONDataset
+  filepath: data/06_shap_results/shap_values_class_paths.json
+
+shap_metadata:
+  type: json.JSONDataset
+  filepath: data/06_shap_results/shap_metadata.json
+
+shap_expected_value:
+  type: kedro_datasets.pickle.PickleDataset
+  filepath: data/06_shap_results/shap_expected_value.pkl
+
+shap_idxs:
+  type: kedro_datasets.pickle.PickleDataset
+  filepath: data/06_shap_results/shap_idxs.pkl
